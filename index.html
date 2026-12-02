@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Attendance Manager</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">CLASSROOM TOOL</p>
+        <h1>Student Attendance</h1>
+        <p class="subtitle">Manage your class list and daily attendance.</p>
+      </div>
+      <div class="date-field">
+        <label for="attendanceDate">Attendance date</label>
+        <input id="attendanceDate" type="date">
+      </div>
+    </header>
+
+    <section class="summary" aria-label="Attendance summary">
+      <article class="summary-card">
+        <span class="summary-label">Total students</span>
+        <strong id="totalStudents">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Present on selected date</span>
+        <strong id="presentCount">0</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Marked on selected date</span>
+        <strong id="markedCount">0</strong>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="addHeading">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">CLASS ROSTER</p>
+          <h2 id="addHeading">Add a student</h2>
+        </div>
+      </div>
+      <form id="studentForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="studentName">Student name</label>
+            <input id="studentName" type="text" placeholder="e.g. Maya Patel" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="registerNumber">Register number</label>
+            <input id="registerNumber" type="text" placeholder="e.g. CS2026001">
+          </div>
+          <button class="button button-primary" type="submit">Add student</button>
+        </div>
+      </form>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="registerHeading">
+      <div class="section-title register-title">
+        <div>
+          <p class="eyebrow">YOUR CLASS</p>
+          <h2 id="registerHeading">Attendance register</h2>
+        </div>
+        <p class="hint">Select a status and save it for each student.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Student name</th>
+              <th scope="col">Register number</th>
+              <th scope="col">Present / recorded</th>
+              <th scope="col">Attendance</th>
+              <th scope="col">Selected date</th>
+              <th scope="col">Attendance records</th>
+              <th scope="col"><span class="visually-hidden">Save attendance</span></th>
+            </tr>
+          </thead>
+          <tbody id="studentRows"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState">
+          <h3>No students added yet</h3>
+          <p>Use the form above to add your first student.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel report-panel" aria-labelledby="reportHeading">
+      <div class="section-title report-title">
+        <div>
+          <p class="eyebrow">QUICK OVERVIEW</p>
+          <h2 id="reportHeading">Attendance report</h2>
+        </div>
+        <button class="button button-secondary" id="generateReport" type="button">Generate report</button>
+      </div>
+      <p class="hint">The report summarizes attendance for the selected date.</p>
+      <pre class="report-output" id="reportOutput" aria-live="polite">Your report will appear here.</pre>
+    </section>
+
+    <footer>Data is saved in this browser on this device.</footer>
+  </main>
+</body>
+</html>
